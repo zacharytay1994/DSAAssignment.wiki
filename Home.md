@@ -3,6 +3,7 @@ Welcome to the DSAAssignment wiki!
 Using a Trie data structure to dictionary search functions.
 
 Function implemented here:
+
 // Normal search return true if found, false if not found
 - search()
 
