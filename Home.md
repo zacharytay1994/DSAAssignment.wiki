@@ -19,19 +19,37 @@ This is the basis of using a Trie, if you understand this you will probably know
 ```
 this->isLeaf = false;
 ```
-**Set all array element's address to nullptr
+**Set all array element's address to nullptr**
 ```
 for (int i = 0; i < CHAR_SIZE; i++)
 {
-	this->character[i] = nullptr; // 'this' is a pointer that points to the object's address
+	this->character[i] = nullptr;
 }
 ```
+'this' is a pointer that points to the object's address.
 ## insert()
 Inserts word into a .txt document.
 
 **Pseudocode**
 ```
-// 1.
+// 1. Get root address.
+// 2. Check if root character[] array has first character in word
+// 3. If not, initiate ASCII index with new Trie.
+// 4. Traverse to index
+// 5. Loop for now character[] array with next character in word
+```
+**Code**
+```
+Trie* current = this;
+for (int i = 0; i < key.length(); i++)
+{
+	if (current->character[key[i]] == nullptr)
+        {
+	current->character[key[i]] = new Trie();
+	}
+	current = current->character[key[i]];
+}
+current->isLeaf = true;
 ```
 ## search()
 Input word search return true if found, false if not found.
