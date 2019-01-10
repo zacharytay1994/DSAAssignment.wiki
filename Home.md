@@ -13,6 +13,9 @@ Trie* character[CHAR_SIZE];
 ```
 If you think of a Trie data structure as a tree, each element in the tree represents a character, and each character is a Trie Node.
 
+An Example of a tree with words "this is a trie"
+[[https://github.com/zacharytay1994/DSAAssignment/blob/master/exampletree.jpg]]
+
 
 
 **Functions implemented here:**
