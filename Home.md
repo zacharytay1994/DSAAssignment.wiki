@@ -56,7 +56,7 @@ void Trie::insert(const string key)
 ```
 **Step by Step Explanation**
 
-A step by step explanation of what the above code does.
+If you require a step by step explanation of what the above code does, you might have to zoom in sorry.
 [[https://github.com/zacharytay1994/DSAAssignment/blob/master/exampletree2.jpg]]
 ## search()
 Input word search return true if found, false if not found.
