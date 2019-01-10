@@ -19,14 +19,15 @@ From the image above, you can see why the character[] array in each Trie Node ha
 
 This is the basis of using a Trie, if you understand this you will probably know how to implement the following functions with appropriate pointer, recursion knowledge.
 
+## insert()
+
 ## search()
 Input word search return true if found, false if not found.
+
 **Pseudocode:**
 ```
-/*
-1. something
-2. something else
-*/
+// 1. something
+// 2. something else
 ```
 
 // Suggest words based on prefix input
