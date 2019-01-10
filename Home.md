@@ -4,8 +4,8 @@ Using a Trie data structure to dictionary search functions.
 
 **Functions implemented here:**
 
-// Normal search return true if found, false if not found
-- search()
+##search()
+Normal search return true if found, false if not found
 
 // Suggest words based on prefix input
 - searchClosest()
