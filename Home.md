@@ -3,14 +3,10 @@
 Using a Trie data structure to implement basic dictionary search functions.
 
 ## What makes up a Trie Node
-1. A boolean value which is set to true if Node is an end of a word in the dictionary.
-```
-isLeaf = false;
-```
-2. An array of size 128 which will hold addresses of other Trie Nodes. An array of pointers basically.
-```
-Trie* character[CHAR_SIZE];
-```
+1. A boolean value `isLeaf` which is set to true if Node is an end of a word in the dictionary.
+
+2. An array of size 128 'Trie* character[128]' which will hold addresses of other Trie Nodes. An array of pointers basically.
+
 If you think of a Trie data structure as a tree, each element in the tree represents a character, and each character is a Trie Node.
 
 An Example of a tree with words "this is a trie" inserted:
@@ -18,9 +14,25 @@ An Example of a tree with words "this is a trie" inserted:
 From the image above, you can see why the character[] array in each Trie Node has to have a size of 128, because it emulates the characters in ASCII numbers. If a character is initiated it will be stored in its corresponding ASCII index. If a character index is not initiated, it will be nullptr as you will see in the insert() function.
 
 This is the basis of using a Trie, if you understand this you will probably know how to implement the following functions with appropriate pointer, recursion knowledge.
-
+## Trie()
+**Set isLeaf to false**
+```
+this->isLeaf = false;
+```
+**Set all array element's address to nullptr
+```
+for (int i = 0; i < CHAR_SIZE; i++)
+{
+	this->character[i] = nullptr; // 'this' is a pointer that points to the object's address
+}
+```
 ## insert()
+Inserts word into a .txt document.
 
+**Pseudocode**
+```
+// 1.
+```
 ## search()
 Input word search return true if found, false if not found.
 
