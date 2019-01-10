@@ -40,16 +40,19 @@ Inserts word into a .txt document.
 ```
 **Code**
 ```
-Trie* current = this;
-for (int i = 0; i < key.length(); i++)
+void Trie::insert(const string key)
 {
-	if (current->character[key[i]] == nullptr)
-        {
-	current->character[key[i]] = new Trie();
+	Trie* current = this;
+	for (int i = 0; i < key.length(); i++)
+	{
+		if (current->character[key[i]] == nullptr)
+		{
+			current->character[key[i]] = new Trie();
+		}
+		current = current->character[key[i]];
 	}
-	current = current->character[key[i]];
+	current->isLeaf = true;
 }
-current->isLeaf = true;
 ```
 ## search()
 Input word search return true if found, false if not found.
@@ -65,20 +68,23 @@ Input word search return true if found, false if not found.
 ```
 **Code**
 ```
-if (this == nullptr)
+const bool Trie::search(const string key)
 {
-	return false;
-}
-Trie* current = this;
-for (int i = 0; i < key.length(); i++)
-{
-	current = current->character[key[i]];
-	if (current == nullptr)
+	if (this == nullptr)
 	{
 		return false;
 	}
+	Trie* current = this;
+	for (int i = 0; i < key.length(); i++)
+	{
+		current = current->character[key[i]];
+		if (current == nullptr)
+		{
+			return false;
+		}
+	}
+	return current->isLeaf;
 }
-return current->isLeaf;
 ```
 ## traverse(string&, Trie*)
 A recursive function to get all words under that Node. Used in the searchNearest() function.
@@ -96,20 +102,23 @@ A recursive function to get all words under that Node. Used in the searchNearest
 ```
 **Code**
 ```
-for (int i = 0; i < CHAR_SIZE; i++)
+void Trie::traverse(string& prefix, Trie* trie)
 {
-	if (trie->character[i] != nullptr)
+	for (int i = 0; i < CHAR_SIZE; i++)
 	{
-		Trie* temp = trie->character[i]; 
-		char asciiChar = char(i);
-		string tempString = prefix + asciiChar;
-		if (!temp->isLeaf)
+		if (trie->character[i] != nullptr)
 		{
-			traverse(tempString, temp);
-		}
-		else
-		{
-			cout << tempString << endl;
+			Trie* temp = trie->character[i];
+			char asciiChar = char(i);
+			string tempString = prefix + asciiChar;
+			if (!temp->isLeaf)
+			{
+				traverse(tempString, temp);
+			}
+			else
+			{
+				cout << tempString << endl;
+			}
 		}
 	}
 }
