@@ -80,9 +80,7 @@ for (int i = 0; i < key.length(); i++)
 }
 return current->isLeaf;
 ```
-
-// Suggest words based on prefix input
-- searchClosest()
+## searchClosest()
 
 // Checks a word, return true if insertion error detected, suggest word, false if not
 - searchErrorInsertion(string)
