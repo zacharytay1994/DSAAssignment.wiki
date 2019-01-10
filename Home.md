@@ -135,7 +135,7 @@ Most of the heavy lifting has already been done by traverse(). This function jus
 // 2. Check if dictionary is empty
 // 3. Get root address
 // 4. Traverse to next character
-// 5. Check is null, if no loop, if yes prefix doesn't exist
+// 5. Check if null, if no, loop, if yes, prefix doesn't exist
 // 6. If reached last character in prefix, call traverse()
 ```
 **Code**
