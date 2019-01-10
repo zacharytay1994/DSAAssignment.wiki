@@ -32,7 +32,7 @@ Inserts word into a .txt document.
 
 **Pseudocode**
 ```
-// 1. Get root address.
+// 1. Get root node
 // 2. Check if root character[] array has first character in word
 // 3. If not, initiate ASCII index with new Trie.
 // 4. Traverse to index
@@ -56,8 +56,29 @@ Input word search return true if found, false if not found.
 
 **Pseudocode:**
 ```
-// 1. something
-// 2. something else
+// 1. Check if tree is empty
+// 2. Get root node
+// 3. Check if first character in word is initiated in character[] array
+// 4. If yes, Traverse to next node and loop 
+// 5. If no, return false
+// 6. After for loop, return isLeaf of node, if inserted correctly it should return true
+```
+**Code**
+```
+if (this == nullptr)
+{
+	return false;
+}
+Trie* current = this;
+for (int i = 0; i < key.length(); i++)
+{
+	current = current->character[key[i]];
+	if (current == nullptr)
+	{
+		return false;
+	}
+}
+return current->isLeaf;
 ```
 
 // Suggest words based on prefix input
