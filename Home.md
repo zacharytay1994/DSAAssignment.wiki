@@ -80,8 +80,48 @@ for (int i = 0; i < key.length(); i++)
 }
 return current->isLeaf;
 ```
-## searchClosest()
+## traverse(string&, Trie*)
+A recursive function to get all words under that Node. Used in the searchNearest() function.
 
+**Pseudocode**
+```
+// 1. Loop through entire character[] array
+// 2. Check if at index is not nullptr
+// 3. If not, create `temp` pointer to point at character[] index
+// 4. Convert from ASCII number to character
+// 5. Create `tempString` which is string& + ASCIIchar
+// 6. Check if Node is leaf
+// 7. If yes, `traverse(tempString, temp)`
+// 8. If not, print out `tempString`
+```
+**Code**
+```
+for (int i = 0; i < CHAR_SIZE; i++)
+{
+	if (trie->character[i] != nullptr)
+	{
+		Trie* temp = trie->character[i]; 
+		char asciiChar = char(i);
+		string tempString = prefix + asciiChar;
+		if (!temp->isLeaf)
+		{
+			traverse(tempString, temp);
+		}
+		else
+		{
+			cout << tempString << endl;
+		}
+	}
+}
+```
+Note: Since one branch can have multiple paths, we use the reference to the string to append characters to the root string that it is referencing. And we use the tempString that we created, as a new root string for the different paths opened as the recursion executes. Do not confuse `string& prefix` with `string tempString`.
+## searchClosest()
+Gets input string, returns all words that have prefix matching string in dictionary.
+
+**Pseudocode**
+```
+// 1. 
+```
 // Checks a word, return true if insertion error detected, suggest word, false if not
 - searchErrorInsertion(string)
 
