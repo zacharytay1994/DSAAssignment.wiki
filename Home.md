@@ -2,10 +2,18 @@
 
 Using a Trie data structure to dictionary search functions.
 
+## What makes up a Trie Node
+1. A boolean value which is set to true if Node is an end of a word in the dictionary.
+
+'''
+isLeaf = false;
+'''
+
 **Functions implemented here:**
 
 ## search()
-Normal search return true if found, false if not found
+Input word search return true if found, false if not found.
+**Pseudocode**
 
 // Suggest words based on prefix input
 - searchClosest()
