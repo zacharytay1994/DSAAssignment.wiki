@@ -102,7 +102,7 @@ A recursive function to get all words under that Node. Used in the searchNearest
 ```
 **Code**
 ```
-void Trie::traverse(string& prefix, Trie* trie)
+void Trie::traverse(string prefix, Trie* trie)
 {
 	for (int i = 0; i < CHAR_SIZE; i++)
 	{
@@ -123,7 +123,7 @@ void Trie::traverse(string& prefix, Trie* trie)
 	}
 }
 ```
-Note: Since one branch can have multiple paths, we use the reference to the string to append characters to the root string that it is referencing. And we use the tempString that we created, as a new root string for the different paths opened as the recursion executes. Do not confuse `string& prefix` with `string tempString`.
+Note: Since one branch can have multiple paths, we use the tempString that we created, as a new root string for the different paths opened as the recursion executes. Do not confuse `string prefix` with `string tempString`.
 ## searchClosest()
 Gets input string, traverse to last prefix character, calls traverse() function to return all words that have prefix matching string in dictionary.
 
