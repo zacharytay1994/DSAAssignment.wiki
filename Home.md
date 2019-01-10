@@ -1,6 +1,6 @@
 **Welcome to the DSAAssignment wiki!**
 
-Using a Trie data structure to dictionary search functions.
+Using a Trie data structure to implement basic dictionary search functions.
 
 ## What makes up a Trie Node
 1. A boolean value which is set to true if Node is an end of a word in the dictionary.
@@ -13,17 +13,21 @@ Trie* character[CHAR_SIZE];
 ```
 If you think of a Trie data structure as a tree, each element in the tree represents a character, and each character is a Trie Node.
 
-An Example of a tree with words "this is a trie"
+An Example of a tree with words "this is a trie" inserted:
 [[https://github.com/zacharytay1994/DSAAssignment/blob/master/exampletree.jpg]]
 From the image above, you can see why the character[] array in each Trie Node has to have a size of 128, because it emulates the characters in ASCII numbers. If a character is initiated it will be stored in its corresponding ASCII index. If a character index is not initiated, it will be nullptr as you will see in the insert() function.
 
 This is the basis of using a Trie, if you understand this you will probably know how to implement the following functions with appropriate pointer, recursion knowledge.
- 
-**Functions implemented here:**
 
 ## search()
 Input word search return true if found, false if not found.
-**Pseudocode**
+**Pseudocode:**
+```
+/*
+1. something
+2. something else
+*/
+```
 
 // Suggest words based on prefix input
 - searchClosest()
