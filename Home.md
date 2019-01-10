@@ -4,10 +4,16 @@ Using a Trie data structure to dictionary search functions.
 
 ## What makes up a Trie Node
 1. A boolean value which is set to true if Node is an end of a word in the dictionary.
-
-'''
+```
 isLeaf = false;
-'''
+```
+2. An array of size 128 which will hold addresses of other Trie Nodes. An array of pointers basically.
+```
+Trie* character[CHAR_SIZE];
+```
+If you think of a Trie data structure as a tree, each element in the tree represents a character, and each character is a Trie Node.
+
+
 
 **Functions implemented here:**
 
