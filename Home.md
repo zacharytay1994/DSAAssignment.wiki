@@ -54,6 +54,10 @@ void Trie::insert(const string key)
 	current->isLeaf = true;
 }
 ```
+**Step by Step Explanation**
+
+A step by step explanation of what the above code does.
+[[https://github.com/zacharytay1994/DSAAssignment/blob/master/exampletree2.jpg]]
 ## search()
 Input word search return true if found, false if not found.
 
