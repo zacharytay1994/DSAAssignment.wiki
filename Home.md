@@ -61,7 +61,7 @@ If you require a step by step explanation of what the above code does. You might
 ## search()
 Input word search return true if found, false if not found.
 
-**Pseudocode:**
+**Pseudocode**
 ```
 // 1. Check if tree is empty
 // 2. Get root node
@@ -90,6 +90,8 @@ const bool Trie::search(const string key)
 	return current->isLeaf;
 }
 ```
+**Step by Step Explanation**
+[[https://github.com/zacharytay1994/DSAAssignment/blob/master/exampletree3.jpg]]
 ## traverse(string&, Trie*)
 A recursive function to get all words under that Node. Used in the searchNearest() function.
 
