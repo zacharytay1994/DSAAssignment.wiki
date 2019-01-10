@@ -125,11 +125,54 @@ void Trie::traverse(string& prefix, Trie* trie)
 ```
 Note: Since one branch can have multiple paths, we use the reference to the string to append characters to the root string that it is referencing. And we use the tempString that we created, as a new root string for the different paths opened as the recursion executes. Do not confuse `string& prefix` with `string tempString`.
 ## searchClosest()
-Gets input string, returns all words that have prefix matching string in dictionary.
+Gets input string, traverse to last prefix character, calls traverse() function to return all words that have prefix matching string in dictionary.
+
+Most of the heavy lifting has already been done by traverse(). This function just does all the basic node checks, and passes the node of the last character in string and passes it to traverse().
 
 **Pseudocode**
 ```
-// 1. 
+// 1. Check if prefix already is a word, return word is yes
+// 2. Check if dictionary is empty
+// 3. Get root address
+// 4. Traverse to next character
+// 5. Check is null, if no loop, if yes prefix doesn't exist
+// 6. If reached last character in prefix, call traverse()
+```
+**Code**
+```
+const void Trie::searchClosest(Trie* trie, string prefix)
+{
+	bool check = true;
+	if (trie->search(prefix))
+	{
+		cout << prefix << endl;
+	}
+	if (this == nullptr)
+	{
+		cout << "There is nothing in this damn text file." << endl;
+	}
+	else
+	{
+		Trie* current = this;
+		for (int i = 0; i < prefix.length(); i++)
+		{
+			if (current->character[prefix[i]] == nullptr)
+			{
+				cout << "No such word with prefix found." << endl;
+				check = false;
+				break;	
+			}
+			else
+			{
+				current = current->character[prefix[i]];
+			}	
+		}
+		if (check)
+		{
+			traverse(prefix, current);
+		}	
+	}
+}
 ```
 // Checks a word, return true if insertion error detected, suggest word, false if not
 - searchErrorInsertion(string)
