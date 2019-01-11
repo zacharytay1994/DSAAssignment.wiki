@@ -182,8 +182,13 @@ const void Trie::searchClosest(Trie* trie, string prefix)
 	}
 }
 ```
-
-// Checks a word, return true if insertion error detected, suggest word, false if not
+# Different Error Checks
+Below are some of the error checks you can implement with the basic functions above. Mainly using the search() function and a few loops, we will be able to determine what kind of error is and what the intended word should/could have been.
+## searchErrorInsertion()
+Checks a word, return true if insertion error detected, suggest word, false if not.
+**For Example**
+1. ditstance -> distance, an extra t is present which will be caught by this function. returning distance.
+2. storey -> store/story, an extra e or y is present depending on which word is desired, returning store and story.
 - searchErrorInsertion(string)
 
 // Checks a word, return true if deletion error detected, suggest word, false if not
