@@ -129,6 +129,8 @@ void Trie::traverse(string prefix, Trie* trie)
 	}
 }
 ```
+**Step by Step Explanation**
+[[]]
 Note: Since one branch can have multiple paths, we use the tempString that we created, as a new root string for the different paths opened as the recursion executes. Do not confuse `string prefix` with `string tempString`.
 ## searchClosest()
 Gets input string, traverse to last prefix character, calls traverse() function to return all words that have prefix matching string in dictionary.
@@ -180,6 +182,7 @@ const void Trie::searchClosest(Trie* trie, string prefix)
 	}
 }
 ```
+
 // Checks a word, return true if insertion error detected, suggest word, false if not
 - searchErrorInsertion(string)
 
