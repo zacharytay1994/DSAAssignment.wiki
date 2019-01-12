@@ -183,7 +183,7 @@ const void Trie::searchClosest(Trie* trie, string prefix)
 }
 ```
 # Different Error Checks
-Below are some of the error checks you can implement with the basic functions above. Mainly using the search() function and a few loops, we will be able to determine what kind of error is and what the intended word should/could have been.
+Below are some of the error checks you can implement with the basic functions above. Mainly using the search() function and a few loops, we will be able to determine what kind of error it is and what the intended word should/could have been.
 ## searchErrorInsertion()
 Checks a word, return true if insertion error detected, suggest word, false if not.
 
@@ -233,7 +233,7 @@ Assuming words "ape" and "pea" exists in your dictionary:
 2. pae -> ape/pea, either p and a are swapped or a and e are swapped, returning ape or pea.
 
 ## Explanation
-As these implementations do not pertain to data structure manipulation, it should be simple enough to implement with basic logic. Refer to (trie.cpp)[https://github.com/zacharytay1994/DSAAssignment/blob/master/DSAAssignment/trie.cpp] for the code!
+As these implementations do not pertain to data structure manipulation, it should be simple enough to implement with basic logic. Refer to [trie.cpp](https://github.com/zacharytay1994/DSAAssignment/blob/master/DSAAssignment/trie.cpp) for the code!
 
 # Little Disclaimer
 I am not proficient in c++ nor data structures and algorithms as I am still learning myself, if you spot a mistake in my explanation or see code that can be improved, feel free to leave a pull request and i'll gladly make the changes! Thank you for reading!
