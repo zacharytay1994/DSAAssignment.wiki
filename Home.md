@@ -186,19 +186,54 @@ const void Trie::searchClosest(Trie* trie, string prefix)
 Below are some of the error checks you can implement with the basic functions above. Mainly using the search() function and a few loops, we will be able to determine what kind of error is and what the intended word should/could have been.
 ## searchErrorInsertion()
 Checks a word, return true if insertion error detected, suggest word, false if not.
+
 **For Example**
-1. ditstance -> distance, an extra t is present which will be caught by this function. returning distance.
+
+Assuming word "distance" exists in your dictionary:
+
+1. ditstance -> distance, an extra t is present, returning distance.
+
+Assuming word "store" and "story" exists in your dictionary:
+
 2. storey -> store/story, an extra e or y is present depending on which word is desired, returning store and story.
-- searchErrorInsertion(string)
+## searchErrorDeletion()
+Checks a word, return true if deletion error detected, suggest word, false if not
 
-// Checks a word, return true if deletion error detected, suggest word, false if not
-- searchErrorDeletion(string)
+**For Example**
 
-// Checks a word, return true if substitution error detected, suggest word, false if not
-- searchErrorSubstitution(string)
+Assuming word "distance" exists in your dictionary:
 
-// Checks a word, return true if transposition error detected, suggest word, false if not
-- searchErrorTransposition(string)
+1. ditance -> distance, an s is missing, returning distance.
 
-~ explanation ~
-~ coming soon ~
+Assuming word "store" and "story" exists in your dictionary:
+
+2. stor -> store/story, an e or y is missing depending on which word is desired, returning store and story.
+## searchErrorSubstitution()
+Checks a word, return true if substitution error detected, suggest word, false if not
+
+**For Example**
+
+Assuming word "distance" exists in your dictionary:
+
+1. dirtance -> distance, an r is in place of s, returning distance.
+
+Assuming word "start" and "story" exists in your dictionary:
+
+2. stort -> start/story, either an o is in place of a or a t is in place of y, returning start and story.
+## searchErrorTransposition()
+Checks a word, return true if transposition error detected, suggest word, false if not
+
+**For Example**
+
+Assuming word "distance" exists in your dictionary:
+
+1. ditsance -> distance, s and t have their positions swapped, returning distance.
+
+Assuming words "ape" and "pea" exists in your dictionary:
+2. pae -> ape/pea, either p and a are swapped or a and e are swapped, returning ape or pea.
+
+## Explanation
+As these implementations do not pertain to data structure manipulation, it should be simple enough to implement with basic logic. Refer to (trie.cpp)[https://github.com/zacharytay1994/DSAAssignment/blob/master/DSAAssignment/trie.cpp] for the code!
+
+# Little Disclaimer
+I am not proficient in c++ nor data structures and algorithms as I am still learning myself, if you spot a mistake in my explanation or see code that can be improved, feel free to leave a pull request and i'll gladly make the changes! Thank you for reading!
