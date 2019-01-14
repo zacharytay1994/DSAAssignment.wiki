@@ -27,6 +27,19 @@ for (int i = 0; i < CHAR_SIZE; i++)
 }
 ```
 'this' is a pointer that points to the object's address.
+# How to initiate a .txt file into the data structure?
+Simply run a for loop through the txt file for each word read, and call an insert() on them.
+```
+Trie trieDict = new Trie;
+ifstream readText;
+readText.open("dictionary.txt");
+string x;
+while (readText >> x)
+{
+   trieDict.insert(x);
+}
+readText.close();
+```
 ## insert()
 Inserts word into a .txt document.
 
