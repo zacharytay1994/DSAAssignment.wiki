@@ -41,7 +41,7 @@ while (readText >> x)
 readText.close();
 ```
 ## insert()
-Inserts word into a .txt document.
+Inserts word into a root Trie Node (dictionary data structure).
 
 **Pseudocode**
 ```
